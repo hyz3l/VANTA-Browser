@@ -11,22 +11,24 @@ aside,footer{font-size:13px;color:#aca6bc}footer{border-top:1px solid #fff2;padd
 @media(prefers-reduced-motion:reduce){main:before{animation:none}}
 #changes{margin-top:24px;line-height:1.55}#changes summary{cursor:pointer}#changes a{display:inline-flex;color:white} @media(prefers-reduced-motion:no-preference){#changes[open] div{animation:appear .32s ease-out}}@keyframes appear{from{opacity:0;transform:translateY(7px)}}
 section nav a{color:white;text-decoration:none;padding:9px 16px;border:1px solid #fff4;border-radius:26px;background:#ffffff0d}section nav a:hover{background:#ffffff24}</style>
-<main><header><b><img style="border-radius:50%;object-fit:cover;object-position:left;height:39px" src="noir.png" alt="">VANTA</b><a id="source" href="#info">O wydaniu ↗</a></header>
+<main><header><b><img style="border-radius:50%;object-fit:cover;object-position:left;height:39px" src="noir.png" alt="">VANTA</b><a id="source" href="https://github.com/hyz3l/VANTA-Browser">GitHub ↗</a></header>
 <section><small>✦ &nbsp; Eternity &nbsp; / &nbsp; 1.0.0 Alpha</small><h1>Twoja VANTA.</h1>
 <p>Ustaw własną animowaną tapetę, pogrupuj karty i steruj muzyką bez szukania odtwarzacza.</p>
-<a id="download" href="VANTA-1.0.0-Setup.exe" download>↓ &nbsp; Pobierz na Windows</a>
-<nav style="flex-wrap:wrap;margin-bottom:16px"><a id="android" href="VANTA-1.0.0-Android.apk" download>↓ Android 8+</a><a id="linux" href="VANTA-1.0.0-Linux.tar.gz" download>↓ Linux x64</a></nav>
-<aside>Porty Android i Linux mają ograniczony zestaw funkcji. Linux wymaga Python 3.10+, venv i internetu podczas pierwszego uruchomienia. APK ma podpis testowy.</aside><aside>Windows x64 &nbsp; · &nbsp; WebView2 Runtime &nbsp; · &nbsp; Wersja testowa</aside>
-<details id="changes"><summary>Co nowego w Eternity?</summary><div><p>Wymieniaj motywy .vanta i wypróbuj dźwięki natury. W Windows otwórz menu ETERNITY, aby użyć Focus, Vault i Snap.</p><p>Island 3.0 wyświetla okładkę i poziom dźwięku. Własne filtry Shield zaimportujesz z pliku TXT.</p><a id="report" hidden style="display:none">Zgłoś błąd ↗</a></div></details>
+<a id="download" href="https://github.com/hyz3l/VANTA-Browser/releases/download/v1.0.0/VANTA-1.0.0-Setup.exe">↓ &nbsp; Pobierz na Windows</a>
+<nav style="display:none;flex-wrap:wrap;margin-bottom:16px"><a id="android" style="display:none">↓ Android 8+</a><a id="linux" style="display:none">↓ Linux x64</a></nav>
+<aside>Wersja Alpha · Instalator Windows bez podpisu cyfrowego</aside><aside>Windows x64 &nbsp; · &nbsp; WebView2 Runtime &nbsp; · &nbsp; Wersja testowa</aside>
+<details id="changes"><summary>Co nowego w Eternity?</summary><div><p>Wymieniaj motywy .vanta i wypróbuj dźwięki natury. W Windows otwórz menu ETERNITY, aby użyć Focus, Vault i Snap.</p><p>Island 3.0 wyświetla okładkę i poziom dźwięku. Własne filtry Shield zaimportujesz z pliku TXT.</p><a id="report" href="https://github.com/hyz3l/VANTA-Browser/issues/new">Zgłoś błąd ↗</a></div></details>
 </section>
 <footer><span>VANTA &nbsp; / &nbsp; Eternity</span><details id="info"><summary>Informacje przed pobraniem</summary>Niepodpisana wersja testowa. Użyj profilu testowego. Obsługa rozszerzeń jest eksperymentalna. Przy starcie program może sprawdzić aktualizacje w GitHub i pobrać filtry oisd. Te funkcje można wyłączyć w ustawieniach.</details></footer></main>
 <script>
-const name=location.hostname.split('.')[0],repo=location.pathname.split('/')[1];
-if(location.hostname.endsWith('.github.io')&&repo&&repo!=='index.html'){
- const root='https://github.com/'+name+'/'+repo;
- const source=document.querySelector('#source');
- const report=document.querySelector('#report');report.hidden=false;report.style.display='inline-flex';report.href=root+'/issues/new';
- source.href=root;source.textContent='GitHub ↗';
- for(const el of document.querySelectorAll('[download]'))el.href=root+'/releases/latest/download/'+el.getAttribute('href');
-}
+const files={android:'VANTA-1.0.0-Android.apk',linux:'VANTA-1.0.0-Linux.tar.gz'};
+fetch('https://api.github.com/repos/hyz3l/VANTA-Browser/releases/tags/v1.0.0',{credentials:'omit'})
+.then(r=>r.ok?r.json():null).then(data=>{
+ for(const [id,file] of Object.entries(files)){
+  const url='https://github.com/hyz3l/VANTA-Browser/releases/download/v1.0.0/'+file;
+  if(data?.assets?.some(a=>a.browser_download_url===url)){
+   const a=document.getElementById(id);a.href=url;a.style.display='inline-flex';a.parentElement.style.display='flex';
+  }
+ }
+}).catch(()=>{});
 </script></html>
