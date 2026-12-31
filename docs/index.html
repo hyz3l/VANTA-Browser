@@ -1,33 +1,179 @@
-<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VANTA — Eternity</title><link rel="icon" href="Vanta.ico">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VANTA Browser — Eternity</title>
+<meta name="description" content="Download VANTA Browser for Windows. Create animated themes, organize tabs in workspaces and block distracting sites with Focus.">
+<link rel="icon" href="Vanta.ico">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#030305;color:#f6f5fa;font:16px/1.6 "Segoe UI",sans-serif}main{isolation:isolate;position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:32px 6vw}
-main:before{content:'';position:absolute;inset:0;background:url(noir.png) no-repeat left center/cover;z-index:-1;animation:light 6s ease-in-out infinite alternate}
-@keyframes light{to{filter:brightness(1.14)}}header,header b,footer,a,nav{display:flex;align-items:center;gap:14px}header,footer{justify-content:space-between}header b{letter-spacing:.25em}header img{width:39px}header a,footer a{color:#ddd;text-decoration:none}
-section{width:48%;margin-left:auto;padding:70px 0}small{font-size:12px;letter-spacing:.2em;color:#eee;text-transform:uppercase}h1{font-size:clamp(48px,7vw,114px);letter-spacing:-.07em;font-weight:600;line-height:1;margin:20px 0}p{color:#c4c0cf;max-width:470px;font-size:clamp(16px,1.4vw,23px);line-height:1.55}
-#download{background:#ffffff;color:#160f1d;border-radius:48px;padding:15px 25px;display:inline-flex;font-weight:600;text-decoration:none;margin:18px 0;box-shadow:0 6px 45px #ffffff30;transition:.3s}#download:hover{transform:translateY(-3px);background:white}
-aside,footer{font-size:13px;color:#aca6bc}footer{border-top:1px solid #fff2;padding-top:20px}summary{cursor:pointer}details{max-width:450px}details[open]{margin-top:12px}a:hover{color:#b69ce8}
-@media(max-width:800px){main:before{background-size:auto 56%;background-position:left top;mask-image:linear-gradient(black 32%,transparent 55%)}section{width:100%;padding:36vh 0 42px}footer{align-items:flex-start;flex-direction:column}header{font-size:13px}header b{text-shadow:0 1px 5px black}}
-@media(prefers-reduced-motion:reduce){main:before{animation:none}}
-#changes{margin-top:24px;line-height:1.55}#changes summary{cursor:pointer}#changes a{display:inline-flex;color:white} @media(prefers-reduced-motion:no-preference){#changes[open] div{animation:appear .32s ease-out}}@keyframes appear{from{opacity:0;transform:translateY(7px)}}
-section nav a{color:white;text-decoration:none;padding:9px 16px;border:1px solid #fff4;border-radius:26px;background:#ffffff0d}section nav a:hover{background:#ffffff24}</style>
-<main><header><b><img style="border-radius:50%;object-fit:cover;object-position:left;height:39px" src="noir.png" alt="">VANTA</b><a id="source" href="https://github.com/hyz3l/VANTA-Browser">GitHub ↗</a></header>
-<section><small>✦ &nbsp; Eternity &nbsp; / &nbsp; 1.0.0 Alpha</small><h1>Twoja VANTA.</h1>
-<p>Ustaw własną animowaną tapetę, pogrupuj karty i steruj muzyką bez szukania odtwarzacza.</p>
-<a id="download" href="https://github.com/hyz3l/VANTA-Browser/releases/download/v1.0.0/VANTA-1.0.0-Setup.exe">↓ &nbsp; Pobierz na Windows</a>
-<nav style="display:none;flex-wrap:wrap;margin-bottom:16px"><a id="android" style="display:none">↓ Android 8+</a><a id="linux" style="display:none">↓ Linux x64</a></nav>
-<aside>Wersja Alpha · Instalator Windows bez podpisu cyfrowego</aside><aside>Windows x64 &nbsp; · &nbsp; WebView2 Runtime &nbsp; · &nbsp; Wersja testowa</aside>
-<details id="changes"><summary>Co nowego w Eternity?</summary><div><p>Wymieniaj motywy .vanta i wypróbuj dźwięki natury. W Windows otwórz menu ETERNITY, aby użyć Focus, Vault i Snap.</p><p>Island 3.0 wyświetla okładkę i poziom dźwięku. Własne filtry Shield zaimportujesz z pliku TXT.</p><a id="report" href="https://github.com/hyz3l/VANTA-Browser/issues/new">Zgłoś błąd ↗</a></div></details>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ice:#cedbff}
+body{margin:0;background:#030305;color:#fafaff;font:16px/1.5 "Segoe UI",Arial,sans-serif}
+a,button{color:inherit;text-decoration:none;cursor:pointer;font:inherit;transition:color .25s,background .25s,transform .28s,box-shadow .3s}
+button{border:none;background:none;padding:0}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ice);outline-offset:5px}
+#scene,#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+#portrait{position:absolute;width:min(177.68svh,117vw);aspect-ratio:1672/941;top:50%;transform:translateY(-50%);mask-image:linear-gradient(transparent,black 7%,black 93%,transparent)}
+#portrait img,#eyes{width:100%;height:100%;position:absolute;inset:0}
+#scene:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 35%,#03030590 55%,#03030525),linear-gradient(#0008,transparent 18%,transparent 77%,#030305db)}
+#snow{mix-blend-mode:screen}
+main{width:min(89%,1620px);margin:auto;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:32px 0;position:relative}
+header,footer,.row,.logo,.github,#motion,.version,#download,.more a,.close{display:flex;align-items:center}
+header,footer{justify-content:space-between}
+.row{gap:22px}
+.logo{gap:13px;font-size:17px;font-weight:650;letter-spacing:.28em}
+.logo svg{width:36px}
+.github{gap:9px;font-size:14px}
+#motion,.close{justify-content:center;width:39px;height:39px;border-radius:50%;background:#ffffff0b;backdrop-filter:blur(15px);border:1px solid #fff3}
+#motion:hover,.close:hover,.more a:hover{background:#ffffff21}
+.icon{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+section{width:47%;margin:0 0 0 auto;padding:68px 0}
+.version{gap:13px;font-size:11px;text-transform:uppercase;letter-spacing:.22em;color:var(--ice);font-weight:600}
+.version i{width:25px;height:1px;background:#ccd8ff70}
+.star{width:18px;height:22px;background:#ebf3ff;clip-path:polygon(50% 0,58% 33%,70% 43%,100% 50%,68% 58%,58% 69%,50% 100%,42% 69%,32% 58%,0 50%,32% 42%,42% 33%);animation:pulse 4s ease-in-out infinite}
+h1{font-size:clamp(54px,7vw,125px);font-weight:550;letter-spacing:-.078em;line-height:1.01;margin:26px 0 24px}
+h1 span{display:block;color:var(--ice);font-family:Georgia,"Times New Roman",serif;font-style:italic;letter-spacing:-.06em;font-weight:400}
+p{font-size:clamp(16px,1.3vw,21px);line-height:1.6;color:#c2c2cc;max-width:435px;text-wrap:pretty;margin:0 0 32px}
+#download{position:relative;overflow:hidden;gap:14px;width:max-content;background:linear-gradient(110deg,#fff,#e4e9fa);color:#0a0a11;font-weight:600;letter-spacing:-.01em;border-radius:60px;padding:17px 27px;box-shadow:0 4px 42px #bdccff28,inset 0 1px 3px white}
+#download:after{content:"";position:absolute;inset:0;transform:translateX(-110%);background:linear-gradient(110deg,transparent 20%,#fff,transparent 76%);animation:sweep 7s infinite}
+#download:hover{transform:translateY(-3px);box-shadow:0 6px 50px #cbd9ff55}
+#download:active{transform:scale(.97)}
+#download .icon{width:21px;height:21px}
+.meta{color:#aaaab6;font-size:13px;margin-top:16px}
+.more{display:flex;flex-wrap:wrap;gap:12px}
+.more a{padding:9px 16px;border:1px solid #fff3;border-radius:25px;margin-top:16px;background:#ffffff0b;font-size:14px}
+[hidden]{display:none!important}
+footer{border-top:1px solid #ffffff29;padding:21px 0 0;color:#b1b1bc;font-size:14px;text-shadow:0 2px 6px #000}
+footer strong{font-weight:600;color:white}
+footer button:hover,.github:hover,dialog a:hover{color:var(--ice);text-decoration:underline;text-underline-offset:5px}
+dialog{background:linear-gradient(140deg,#1d1e28ee,#0c0d13f7);color:white;backdrop-filter:blur(25px);width:min(90vw,510px);max-height:86svh;border:1px solid #fff3;box-shadow:0 26px 90px #0009,inset 0 1px #fff2;border-radius:26px;padding:32px}
+dialog::backdrop{background:#0202099c;backdrop-filter:blur(7px)}
+dialog h2{margin:0 45px 22px 0;font-size:29px;letter-spacing:-.05em;line-height:1.15}
+dialog p{font-size:16px;margin-bottom:16px}
+dialog a{color:var(--ice)}
+.close{position:absolute;top:22px;right:22px}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes pulse{50%{opacity:.5;transform:scale(.76) rotate(45deg)}}
+@keyframes sweep{0%,74%{transform:translateX(-110%)}92%,100%{transform:translateX(110%)}}
+section>*{animation:rise .75s cubic-bezier(.16,.76,.25,1) backwards}
+h1{animation-delay:.06s}section p{animation-delay:.13s}#download{animation-delay:.2s}
+dialog[open]{animation:rise .25s ease-out}
+.paused *,.paused *:after{animation:none!important;transition:none!important}
+@media(min-width:801px) and (min-aspect-ratio:2/1){#portrait{left:6vw}}
+@media(max-width:800px){
+main{padding:18px 0 24px;width:89%}
+#portrait{top:0;transform:none;width:min(173vw,117svh);left:0;mask-image:linear-gradient(black 42%,transparent 85%)}
+#scene:after{background:linear-gradient(#0009,transparent 13%,transparent 30%,#03030577 45%,#030305ef 65%)}
+section{width:100%;padding:min(66vw,36svh) 0 48px;text-shadow:0 2px 12px black}
+h1{font-size:clamp(50px,13vw,78px);margin:18px 0}section p{margin-bottom:24px}
+#download{text-shadow:none;padding:15px 21px;font-size:15px}
+footer{flex-wrap:wrap;gap:18px;font-size:13px}.row{gap:15px}
+.logo{font-size:14px;gap:9px}.logo svg{width:28px}.version{font-size:10px}
+.meta{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}section>*,dialog[open]{animation:none}}
+</style>
+</head>
+<body>
+<div id="scene" aria-hidden="true"><div id="portrait">
+<img src="noir.png" alt="" fetchpriority="high">
+<svg id="eyes" viewBox="0 0 1672 941" opacity="0">
+<defs><linearGradient id="lid" x2="0" y2="1"><stop stop-color="#f8f8f9"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>
+<g fill="url(#lid)" stroke="none"><path id="leftSkin"/><path id="rightSkin"/></g>
+<g fill="#09090b"><path id="leftLash"/><path id="rightLash"/></g>
+</svg></div></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+<main>
+<header>
+<div class="logo"><svg viewBox="0 0 40 32" fill="currentColor" aria-hidden="true"><path d="M0 2h8l12 20L32 2h8L23 31h-6Z"/><path d="M14 2h12l-6 10Z"/></svg>VANTA</div>
+<div class="row"><button id="motion" aria-label="Pause animation"><svg class="icon" viewBox="0 0 24 24"><path id="symbol" d="M9 6v12M15 6v12"/></svg></button>
+<a class="github" href="https://github.com/hyz3l/VANTA-Browser">GitHub <svg class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+</header>
+<section>
+<div class="version"><div class="star"></div>Eternity <i></i> 1.0.0 Alpha</div>
+<h1>Your browser.<span>Your world.</span></h1>
+<p>Make VANTA yours with animated wallpapers, separate workspaces for work and play, and built-in ad blocking.</p>
+<a id="download" href="https://github.com/hyz3l/VANTA-Browser/releases/download/v1.0.0/VANTA-1.0.0-Setup.exe"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download for Windows</a>
+<nav class="more" aria-label="More downloads"><a hidden id="android">Android 8+</a><a hidden id="linux">Linux x64</a></nav>
+<div class="meta">Windows x64 &nbsp; · &nbsp; 68.8 MB &nbsp; · &nbsp; Unsigned alpha build</div>
 </section>
-<footer><span>VANTA &nbsp; / &nbsp; Eternity</span><details id="info"><summary>Informacje przed pobraniem</summary>Niepodpisana wersja testowa. Użyj profilu testowego. Obsługa rozszerzeń jest eksperymentalna. Przy starcie program może sprawdzić aktualizacje w GitHub i pobrać filtry oisd. Te funkcje można wyłączyć w ustawieniach.</details></footer></main>
+<footer><span>Made by <strong>HyzeL</strong></span><div class="row"><button data-open="news">What's new</button><button data-open="info">Before you install</button></div></footer>
+</main>
+<dialog id="news" aria-labelledby="n"><h2 id="n">What's new in Eternity</h2>
+<p>Share a theme as a .vanta file, preview it in Studio, or listen to rain while you browse.</p>
+<p>On Windows, Shift-click a link to preview it. Use Focus to pause distracting sites, Snap to annotate screenshots, and Vault to store notes under your Windows account.</p>
+<a href="https://github.com/hyz3l/VANTA-Browser/issues/new">Report an issue ↗</a></dialog>
+<dialog id="info" aria-labelledby="i"><h2 id="i">Before you install</h2>
+<p>This is an unsigned alpha release. Use a test profile and avoid entering sensitive information. Extension support is experimental.</p>
+<p>Windows requires the WebView2 Runtime. VANTA can check GitHub for updates and download filters from oisd. You can turn these options off in Settings.</p>
+<p>Android and Linux builds have fewer features. The Android package uses a test signature. Linux requires Python 3.10+, venv, pip and an internet connection for the first launch.</p>
+<a href="https://github.com/hyz3l/VANTA-Browser/releases/tag/v1.0.0">View release files ↗</a></dialog>
 <script>
+const el=id=>document.getElementById(id);
+for(const button of document.querySelectorAll('[data-open]'))button.onclick=()=>el(button.dataset.open).showModal();
+for(const d of document.querySelectorAll('dialog')){
+ const close=document.createElement('button');close.className='close';close.setAttribute('aria-label','Close');
+ close.innerHTML='<svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+ close.onclick=()=>d.close();d.prepend(close);
+ d.onclick=e=>{const r=d.getBoundingClientRect();if(e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))d.close()};
+}
+function blink(t){
+ el('eyes').setAttribute('opacity',Math.min(1,t*5));
+ if(!t)return;
+
+ el('leftSkin').setAttribute('d','M358 307 Q436 258 515 303 L479 '+(308+30*t)+' Q419 '+(274+97*t)+' 369 '+(304+49*t)+' Q356 '+(309+12*t)+' 358 307Z');
+ el('leftLash').setAttribute('d','M348 '+(298+45*t)+' Q408 '+(262+111*t)+' 478 '+(287+50*t)+' L'+(516-37*t)+' '+(301+35*t)+' Q416 '+(273+109*t)+' 363 '+(311+42*t)+' L345 '+(311+33*t)+'L366 '+(306+45*t)+'Z');
+ el('rightSkin').setAttribute('d','M597 256 Q617 234 634 244 L631 '+(244+45*t)+' Q623 '+(248+53*t)+' 607 '+(256+37*t)+'Z');
+ el('rightLash').setAttribute('d','M595 '+(252+40*t)+' Q622 '+(231+69*t)+' 639 '+(238+45*t)+' L650 '+(231+49*t)+' Q627 '+(241+66*t)+' 606 '+(263+33*t)+'Z');
+}
+const canvas=el('snow'),ctx=canvas.getContext('2d'),pref=matchMedia('(prefers-reduced-motion: reduce)');
+let w,h,flakes=[],playing=!pref.matches,frame=0,last=0,start=0;
+function resize(){
+ w=innerWidth;h=innerHeight;const d=Math.min(devicePixelRatio||1,1.7);
+ canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0);
+ flakes=Array.from({length:Math.min(185,Math.max(52,w*h/8200))},()=>{
+  const depth=Math.random()**2;
+  return {x:Math.random()*w,y:Math.random()*h,r:.5+depth*1.95,v:15+depth*48,a:.32+Math.random()*.56,phase:Math.random()*6.28}
+ });
+}
+function tick(now){
+ frame=requestAnimationFrame(tick);
+ if(now-last<30&&now<start)return;
+ const dt=Math.min(.06,(now-last)/1000);last=now;
+ ctx.clearRect(0,0,w,h);ctx.fillStyle='white';
+ for(const f of flakes){
+  f.y+=f.v*dt;f.x+=dt*(8+10*Math.sin(f.phase+now*.0008));
+  if(f.y>h+3){f.y=-3;f.x=Math.random()*w}
+  if(f.x>w+3)f.x=-3;if(f.x< -3)f.x=w+3;
+  const front=(w>800?f.x>w*.49:f.y>h*.4)&&f.y>h*.17&&f.y<h*.85;
+  ctx.globalAlpha=f.a*(.78+.22*Math.sin(now*.0018+f.phase))*(front ? .46 : 1);
+  ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,2*Math.PI);ctx.fill();
+  if(f.r>2){ctx.globalAlpha*=.13;ctx.beginPath();ctx.arc(f.x,f.y,f.r*2.15,0,2*Math.PI);ctx.fill()}
+ }
+ const ms=now-start;
+ if(ms>=0){
+  const t=ms<103?ms/103:ms<151?1:Math.max(0,1-(ms-151)/158);
+  blink(t*t*(3-2*t));if(ms>=309)start=now+3200+Math.random()*3700;
+ }
+}
+function refresh(){
+ cancelAnimationFrame(frame);blink(0);ctx.clearRect(0,0,w,h);
+ document.body.classList.toggle('paused',!playing);
+ el('symbol').setAttribute('d',playing?'M9 6v12M15 6v12':'M8 5l11 7-11 7Z');
+ el('motion').title=playing?'Pause animation':'Play animation';el('motion').setAttribute('aria-label',el('motion').title);
+ if(playing&&!document.hidden){last=performance.now();start=last+2050;frame=requestAnimationFrame(tick)}
+}
+el('motion').onclick=()=>{playing=!playing;refresh()};
+pref.onchange=()=>{playing=!pref.matches;refresh()};
+addEventListener('resize',resize);document.addEventListener('visibilitychange',refresh);resize();refresh();
 const files={android:'VANTA-1.0.0-Android.apk',linux:'VANTA-1.0.0-Linux.tar.gz'};
 fetch('https://api.github.com/repos/hyz3l/VANTA-Browser/releases/tags/v1.0.0',{credentials:'omit'})
 .then(r=>r.ok?r.json():null).then(data=>{
  for(const [id,file] of Object.entries(files)){
   const url='https://github.com/hyz3l/VANTA-Browser/releases/download/v1.0.0/'+file;
   if(data?.assets?.some(a=>a.browser_download_url===url)){
-   const a=document.getElementById(id);a.href=url;a.style.display='inline-flex';a.parentElement.style.display='flex';
+   const a=document.getElementById(id);a.href=url;a.hidden=false;
   }
  }
 }).catch(()=>{});
